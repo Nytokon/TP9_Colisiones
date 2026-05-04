@@ -6,6 +6,11 @@ public class InteractionArea : MonoBehaviour
 {
     void OnCollisionEnter(Collision col)
     {
-        Debug.Log("Hubo colisión con "+ col.gameObject.name);
+        
+        if(col.gameObject.CompareTag("Pickable"))
+        {
+             Debug.Log("Hubo colisión con un pickable");
+             Destroy(col.gameObject);
+        }
     }
 }
